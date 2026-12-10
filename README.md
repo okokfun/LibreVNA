@@ -6,16 +6,19 @@
 
 **100kHz to 6GHz VNA**
 
-This is the improved version of my [first attempt](https://www.github.com/jankae/VNA) at a VNA.
+这是我[首次](https://www.github.com/jankae/VNA)尝试制作 VNA 的改进版本。
 
 ![](Documentation/Pictures/RevisionB6LTop.JPG)
 
 ## GUI Installation
 
 ### Windows
-* Download the latest [Release](https://github.com/jankae/LibreVNA/releases) and unpack the zip file
-* Start the included LibreVNA-GUI.exe
-* No installation or driver is required, simply move the extracted folder somewhere convenient
+
+- 下载最新的 [Release](https://github.com/jankae/LibreVNA/releases)并解压 zip 文件
+
+- 运行压缩包内附带的 LibreVNA-GUI.exe 程序
+
+- 无需安装，也无需安装驱动程序，只需将解压后的文件夹移动到任意方便的位置即可
 
 ### Ubuntu
 * Download the latest [Release](https://github.com/jankae/LibreVNA/releases) and unpack the zip file
