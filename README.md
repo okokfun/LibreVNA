@@ -10,7 +10,7 @@
 
 ![](Documentation/Pictures/RevisionB6LTop.JPG)
 
-## GUI Installation
+## GUI 安装
 
 ### Windows
 
@@ -21,8 +21,8 @@
 - 无需安装，也无需安装驱动程序，只需将解压后的文件夹移动到任意方便的位置即可
 
 ### Ubuntu
-* Download the latest [Release](https://github.com/jankae/LibreVNA/releases) and unpack the zip file
-* Install the required libraries:
+* 下载最新的 [Release](https://github.com/jankae/LibreVNA/releases) 并解压 zip 文件
+* 安装所需的依赖库:
 ```console
 sudo apt install libusb-1.0-0 libqt6widgets6 libqt6svg6 libqt6network6
 ```
