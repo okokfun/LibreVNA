@@ -63,34 +63,47 @@ cd $UNPACKED_ZIP_FOLDER$
 如有常规问题或想参与讨论，加入[LibreVNA 讨论组](https://groups.io/g/LibreVNA-support/)可能是最好的选择。
 
 ### 初步规格说明书
-Some [specifications](Documentation/UserManual/specsheet.pdf) are available but this project is still under development and the specifications might change.
 
-There are also some initial [example measurements](Documentation/Measurements/Measurements.md).
+目前部分[技术规格](Documentation/UserManual/specsheet.pdf)已经公布，但由于该项目仍在开发中，相关规格可能会有所变动。
 
-## How does it work?
-The PCB is really only the RF frontend with some processing power. Everything else is handled in the PC application once the data is transferred via USB. You can try out the application without the PCB (obviously no measurements are possible, but you can import provided example measurements and get an idea about what it can and can't do).
-### RF path:
+此外，文档中还包含了一些初步的[实测示例](Documentation/Measurements/Measurements.md)。
+
+## 它的工作原理是怎样的？
+
+这块 PCB 其实仅仅是一个带有部分处理能力的射频前端。一旦数据通过 USB 传输到电脑，剩下的所有工作都由 PC 端的应用程序来处理。即使没有这块 PCB，你也可以先试用一下这款应用程序（虽然显然无法进行实际测量，但你可以导入提供的示例测量数据，从而对它的功能边界有个大致了解）。
+### RF 路径:
 ![](Documentation/DeveloperInfo/RFBlockdiagram.svg)
 
-* The main clock source is an Si5351C, providing all the required clocks for the different blocks. It also serves as the stimulus source for frequencies below 25MHz. Its own reference clock is either a 26MHz crystal or an external 10MHz signal.
-* The stimulus source for frequencies above 25MHz is a MAX2871. Its output signal is slightly filtered to reduce the amount of harmonics.
-* The stimulus signal power can be adjusted between approximately -42 and -10dbm with a digital attenuator (RFSA3714).
-* After the amplifier(TRF37A73) the signal is split and the weaker part of it fed into the reference receiver.
-* The stronger part of the signal can be routed to either port. In each signal path, two RF switches are used in series to achieve higher isolation between the ports.
-* Instead of directional couplers, resistive return-loss-bridges are used (easier to implement for wide bandwidth).
-* Both ports have completely separated receive paths. This increases BOM cost but allows measuring two parameters at once (S11 and S21 or S22 and S12). It also avoids potential isolation issues that could arise if the receive paths would merge into a single mixer/ADC.
-* Each receiver consists of two down-convert mixers. The 1.IF sits at 60MHz, the 2.IF 250kHz.
-* The ADCs are sampling the final IF with 16bit@800kHz.
+- 主时钟源采用 Si5351C 芯片，为各个功能模块提供所需的所有时钟信号。它还兼作 25MHz 以下频率的激励源。其自身的参考时钟可以是 26MHz 晶振，也可以是外部的 10MHz 信号。
 
-### Digital section:
+- 25MHz 以上频率的激励源由 MAX2871 芯片提供。其输出信号经过了轻微滤波，以减少谐波分量。
+
+- 激励信号的功率可通过数字衰减器（RFSA3714）在约 -42 dBm 至 -10 dBm 之间进行调节。
+
+- 信号经过放大器（TRF37A73）后被一分为二，其中较弱的一路被送入参考接收机。
+
+- 信号的较强一路可被路由至任意一个测试端口。每条信号路径中都串联了两个射频开关，以实现端口间更高的隔离度。
+
+- 该设计采用电阻式回波损耗电桥（Resistive return-loss-bridges）代替了定向耦合器（这种方案更容易实现超宽带宽）。
+
+- 两个端口拥有完全独立的接收通道。这虽然增加了物料清单（BOM）的成本，但允许同时测量两个参数（如 S11 和 S21，或 S22 和 S12）。同时，这也避免了如果接收通道合并至单一混频器/ADC 时可能出现的隔离度问题。
+
+- 每个接收通道均由两级下变频混频器组成。第一中频（1.IF）为 60MHz，第二中频（2.IF）为 250kHz。
+
+- ADC 以 16位分辨率、800kHz 采样率对最终的中频信号进行采样。
+
+### 数字电路部分:
 ![](Documentation/DeveloperInfo/DigitalBlockdiagram.svg)
 
-* The central element is the Spartan6 FPGA. It handles all communication with the RF blocks and samples the ADCs. This allows for nearly instant switching of the measurement frequency, only limited by the settling time of the PLLs.
-* The microcontroller handles the setup of the sweep in the FPGA, extracts and preprocesses the measurements and passes them on through USB.
-* The flash contains the FPGA bitstream. Because the microcontroller has access to the flash, no FPGA-related hardware tools (such as JTAG programmers) are needed, everything can be updated via USB.
+* 核心元件是 Spartan6 FPGA。它负责与所有射频模块进行通信并对 ADC（模数转换器）进行采样。这使得测量频率的切换几乎是瞬时的，其速度仅受限于锁相环（PLLs）的稳定时间。
 
-### Power supply:
+- 微控制器（MCU）负责在 FPGA 中配置扫描（sweep）参数，提取并预处理测量数据，然后通过 USB 接口将数据传出。
+
+- Flash（闪存）中存储着 FPGA 的比特流（bitstream）。由于微控制器可以直接访问这块 Flash，因此无需使用 FPGA 相关的专用硬件工具（如 JTAG 编程器），所有固件均可通过 USB 进行更新。
+
+### 电源部分:
 ![](Documentation/DeveloperInfo/PowerBlockdiagram.svg)
 
-* Everything is powered from USB (or optionally by external 5V DC)
-* Almost every RF block has its own local regulater, preventing noise and signals coupling into the supply lines from propagating across the whole PCB
+- 所有模块均由 USB 供电（也可选外接 5V 直流电源供电）。
+
+- 几乎每个射频模块都配备了独立的本地稳压器，以防止噪声和信号通过电源线耦合，并避免其在整块 PCB 上传播。
