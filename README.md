@@ -44,11 +44,11 @@ cd $UNPACKED_ZIP_FOLDER$
 
 ### MacOS
 * 下载最新的 [Release](https://github.com/jankae/LibreVNA/releases)
-  * If you are using MacOS 14+ use the release with `latest` in the name.
-  * If you are using MacOS >13.7 use the release with  `13.7` in the name.
-* Unpack the zip file and move LibreVNA-GUI.app to your `/Applications` folder.
-* Start LibreVNA-GUI.app and add a security exception to allow the Mac to run the app with an "untrusted" signing key.
-* Launch app again.
+  * 如果你使用的是 macOS 14 或更高版本，请下载文件名中带有  latest （最新版）字样的发布版。
+  * 如果你使用的是 macOS 13.7 以上版本，请下载文件名中带有  13.7  字样的发布版。
+* 解压 zip 文件，并将 LibreVNA-GUI.app 移动到你的  /Applications （应用程序）文件夹中。
+* 启动 LibreVNA-GUI.app，并添加一条安全例外，允许 Mac 运行这个使用了"不受信任"签名密钥的应用。
+* 再次启动该应用。
 
 ## Quick Start
 * You can find released versions of the GUI application and the device firmware [here](https://github.com/jankae/LibreVNA/releases).
