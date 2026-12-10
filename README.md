@@ -26,24 +26,24 @@
 ```console
 sudo apt install libusb-1.0-0 libqt6widgets6 libqt6svg6 libqt6network6
 ```
-* Install the udev rule (otherwise you don't have the permissions to access the USB device):
+* 安装 udev 规则（否则您将没有权限访问该 USB 设备）:
 ```console
 wget https://raw.githubusercontent.com/jankae/LibreVNA/master/Software/PC_Application/51-vna.rules
 sudo cp 51-vna.rules /etc/udev/rules.d
 ```
-* Either reboot or reload the udev rules manually:
+* 重启系统，或手动重新加载 udev 规则:
 ```console
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
-* You can now start GUI:
+* 现在您可以启动 GUI（图形用户界面）了:
 ```console
 cd $UNPACKED_ZIP_FOLDER$
 ./LibreVNA-GUI
 ```
 
 ### MacOS
-* Download the latest [Release](https://github.com/jankae/LibreVNA/releases)
+* 下载最新的 [Release](https://github.com/jankae/LibreVNA/releases)
   * If you are using MacOS 14+ use the release with `latest` in the name.
   * If you are using MacOS >13.7 use the release with  `13.7` in the name.
 * Unpack the zip file and move LibreVNA-GUI.app to your `/Applications` folder.
