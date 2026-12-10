@@ -56,13 +56,13 @@ cd $UNPACKED_ZIP_FOLDER$
 * 此外，我们还提供了一份（尚不完整的）[用户手册](Documentation/UserManual/manual.pdf)。
 * 如果您希望通过脚本控制 LibreVNA，请参阅 [SCPI 编程指南](Documentation/UserManual/ProgrammingGuide.pdf)。
 
-另外，也请查阅常见问题解答[FAQ](Documentation/FAQ.md）。
+另外，也请查阅常见问题解答[FAQ](Documentation/FAQ.md)。
 
 如果您发现了 Bug 或有改进建议，请为此创建一个 Issue（问题反馈）。
 
-如有常规问题或想参与讨论，加入 [LibreVNA 讨论组](https://groups.io/g/LibreVNA-support/)可能是最好的选择。
+如有常规问题或想参与讨论，加入[LibreVNA 讨论组](https://groups.io/g/LibreVNA-support/)可能是最好的选择。
 
-### Preliminary specifications
+### 初步规格说明书
 Some [specifications](Documentation/UserManual/specsheet.pdf) are available but this project is still under development and the specifications might change.
 
 There are also some initial [example measurements](Documentation/Measurements/Measurements.md).
