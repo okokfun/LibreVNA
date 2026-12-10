@@ -50,17 +50,17 @@ cd $UNPACKED_ZIP_FOLDER$
 * 启动 LibreVNA-GUI.app，并添加一条安全例外，允许 Mac 运行这个使用了"不受信任"签名密钥的应用。
 * 再次启动该应用。
 
-## Quick Start
-* You can find released versions of the GUI application and the device firmware [here](https://github.com/jankae/LibreVNA/releases).
-* If you would like to try out the newest features, the compiled versions of each commit can be found [here](https://github.com/jankae/LibreVNA/actions) (but keep in mind that some features might be unstable or incomplete). If you are having trouble downloading them, please refer to this [guide](Documentation/DeveloperInfo/DownloadActionBuilds.md).
-* An (incomplete) [user manual](Documentation/UserManual/manual.pdf) is also available.
-* If you would like to control the LibreVNA with a script, see the [SCPI Programming Guide](Documentation/UserManual/ProgrammingGuide.pdf).
+## 快速入门
+* 您可以在此处找到已发布的 GUI 应用程序和[设备固件版本](https://github.com/jankae/LibreVNA/releases)
+* 如果您想体验最新功能，可以在[此处](https://github.com/jankae/LibreVNA/actions)获取每次代码提交（commit）的编译版本（但请注意，部分功能可能尚不稳定或未完全实现）。如果在下载时遇到问题，请参阅本[指南](Documentation/DeveloperInfo/DownloadActionBuilds.md)。
+* 此外，我们还提供了一份（尚不完整的）[用户手册](Documentation/UserManual/manual.pdf)。
+* 如果您希望通过脚本控制 LibreVNA，请参阅 [SCPI 编程指南](Documentation/UserManual/ProgrammingGuide.pdf)。
 
-Please also take a look at the [FAQ](Documentation/FAQ.md).
+另外，也请查阅常见问题解答[FAQ](Documentation/FAQ.md）。
 
-If you notice bugs or have ideas for improvements, please create an issue for that.
+如果您发现了 Bug 或有改进建议，请为此创建一个 Issue（问题反馈）。
 
-For general questions or discussions, the [LibreVNA group](https://groups.io/g/LibreVNA-support/) is probably the best place.
+如有常规问题或想参与讨论，加入 [LibreVNA 讨论组](https://groups.io/g/LibreVNA-support/)可能是最好的选择。
 
 ### Preliminary specifications
 Some [specifications](Documentation/UserManual/specsheet.pdf) are available but this project is still under development and the specifications might change.
